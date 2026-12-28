@@ -33,22 +33,13 @@ NEXUS brings that stack together. It is a framework for local-first personal AI,
 
 **Windows desktop (NEXUS 3.0):**
 
-1. Install [uv](https://docs.astral.sh/uv/), [Node.js 20 or newer](https://nodejs.org/), [Rust](https://www.rust-lang.org/tools/install), and [Ollama](https://ollama.com/download).
+1. Install [Git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/), Python 3.13, and [Ollama](https://ollama.com/download).
 2. Clone this repository and open its folder.
 3. Double-click **`NEXUS.bat`**.
 
-The launcher uses the checked-in `uv.lock` and `frontend/package-lock.json`, creates a repository-local Python environment, installs frontend dependencies when needed, and starts the Tauri desktop application. The Tauri app owns backend startup and stops only the child processes it launched.
+The launcher retrieves the native PySide6 desktop implementation from the NEXUS 2.0 `feature/nexus-desktop-ui-ultron` branch into `%LOCALAPPDATA%\\NEXUS-3.0`, creates a separate Python environment there, installs its dependencies, and starts `python -m desktop.main`. It does not invoke the Tauri/Vite frontend or require Node.js or Rust. NEXUS 3.0 runtime data is stored separately from the NEXUS 2.0 repository.
 
-**Developer setup:**
-
-```powershell
-uv sync --locked --extra server --extra inference-cloud --extra inference-google
-cd frontend
-npm ci
-npm run tauri -- dev
-```
-
-The first run may take longer while Python packages, frontend packages, and the configured inference model are prepared.
+**Desktop developer setup:** the native interface source is the NEXUS 2.0 desktop branch. Its source checkout and isolated environment are managed by `NEXUS.bat`; run the launcher to start the same desktop entry point used by the application.
 
 ## Quick Start
 
