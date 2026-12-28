@@ -167,7 +167,9 @@ class BaseAgent(ABC):
                 + "\n\n"
                 + addressing_instruction
             )
-            messages.append(Message(role=Role.SYSTEM, content=effective_system_prompt))
+            messages.append(
+                Message(role=Role.SYSTEM, content=effective_system_prompt)
+            )
         else:
             # Keep caller-provided conversation system messages untouched.
             # A separate system message adds the preference without mutating
