@@ -19,7 +19,7 @@ import {
 import { isTauri, checkHealth } from '../lib/api';
 
 const GITHUB_BASE =
-  'https://github.com/rhn-007/NEXUS-3.0/releases/latest/download';
+  'https://github.com/rhn-007/NEXUS-3.0/releases/latest';
 
 interface Platform {
   id: string;
@@ -34,35 +34,35 @@ const PLATFORMS: Platform[] = [
     id: 'mac-arm',
     label: 'macOS (Apple Silicon)',
     shortLabel: 'macOS (Apple Silicon)',
-    file: 'NEXUS_aarch64.dmg',
+    file: '',
     icon: Apple,
   },
   {
     id: 'mac-intel',
     label: 'macOS (Intel)',
     shortLabel: 'macOS (Intel)',
-    file: 'NEXUS_x64.dmg',
+    file: '',
     icon: Apple,
   },
   {
     id: 'windows',
     label: 'Windows (64-bit)',
     shortLabel: 'Windows (64-bit)',
-    file: 'NEXUS_x64-setup.msi',
+    file: '',
     icon: Monitor,
   },
   {
     id: 'linux-deb',
     label: 'Linux (DEB)',
     shortLabel: 'Linux (DEB)',
-    file: 'NEXUS_amd64.deb',
+    file: '',
     icon: Terminal,
   },
   {
     id: 'linux-rpm',
     label: 'Linux (RPM)',
     shortLabel: 'Linux (RPM)',
-    file: 'NEXUS_x86_64.rpm',
+    file: '',
     icon: Terminal,
   },
 ];
@@ -276,7 +276,7 @@ function DesktopView() {
           className="inline-block text-[11px] font-mono px-2.5 py-1 rounded-full"
           style={{ background: 'var(--color-bg-tertiary)', color: 'var(--color-text-tertiary)' }}
         >
-          v2.8
+          v3.0
         </span>
       </div>
 
@@ -349,7 +349,7 @@ function SelfHostedView() {
           className="inline-block text-[11px] font-mono px-2.5 py-1 rounded-full"
           style={{ background: 'var(--color-bg-tertiary)', color: 'var(--color-text-tertiary)' }}
         >
-          v2.8
+          v3.0
         </span>
       </div>
 
@@ -370,7 +370,7 @@ function SelfHostedView() {
           </p>
 
           <a
-            href={`${GITHUB_BASE}/${primary.file}`}
+            href={GITHUB_BASE}
             className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm font-medium transition-opacity cursor-pointer"
             style={{ background: 'var(--color-accent)', color: 'var(--color-on-accent)' }}
             onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
@@ -387,7 +387,7 @@ function SelfHostedView() {
             {others.map((p) => (
               <a
                 key={p.id}
-                href={`${GITHUB_BASE}/${p.file}`}
+                href={GITHUB_BASE}
                 className="text-[11px] underline underline-offset-2 transition-colors"
                 style={{ color: 'var(--color-text-secondary)' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--color-accent)')}
