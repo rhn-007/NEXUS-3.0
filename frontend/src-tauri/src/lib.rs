@@ -289,6 +289,16 @@ struct ChildHandle {
 
 impl ChildHandle {
     async fn kill(&mut self) {
+        // On Windows, stop the process tree rooted at the child we spawned.
+        // This prevents uv/Python descendants from surviving a desktop exit,
+        // while never targeting processes that were not launched by NEXUS.
+        #[cfg(target_os = "windows")]
+        if let Some(pid) = self.child.id() {
+            let _ = tokio::process::Command::new("taskkill")
+                .args(["/PID", &pid.to_string(), "/T", "/F"])
+                .output()
+                .await;
+        }
         let _ = self.child.kill().await;
     }
 }

@@ -742,7 +742,7 @@ class SkillsLearningConfig:
     optimizer: str = "dspy"  # "dspy" or "gepa"
     min_traces_per_skill: int = 20
     optimization_interval_seconds: int = 86400
-    overlay_dir: str = "~/.openjarvis/learning/skills/"
+    overlay_dir: str = str(DEFAULT_CONFIG_DIR / "learning" / "skills")
 
 
 @dataclass(slots=True)
@@ -1177,7 +1177,7 @@ class BlueBubblesChannelConfig:
 class WhatsAppBaileysChannelConfig:
     """Per-channel config for WhatsApp via Baileys protocol."""
 
-    auth_dir: str = ""  # Defaults to ~/.openjarvis/whatsapp_auth
+    auth_dir: str = str(DEFAULT_CONFIG_DIR / "whatsapp_auth")
     assistant_name: str = "Jarvis"
     assistant_has_own_number: bool = False
 
@@ -1344,7 +1344,7 @@ class SchedulerConfig:
 
     enabled: bool = False
     poll_interval: int = 60
-    db_path: str = ""  # Defaults to ~/.openjarvis/scheduler.db
+    db_path: str = str(DEFAULT_CONFIG_DIR / "scheduler.db")
 
 
 @dataclass(slots=True)
@@ -1381,7 +1381,7 @@ class OperatorsConfig:
     """Operator lifecycle settings."""
 
     enabled: bool = False
-    manifests_dir: str = "~/.openjarvis/operators"
+    manifests_dir: str = str(DEFAULT_CONFIG_DIR / "operators")
     auto_activate: str = ""  # Comma-separated operator IDs
 
 
@@ -1422,9 +1422,9 @@ class AgentManagerConfig:
 class MemoryFilesConfig:
     """Persistent memory-file paths and nudge settings."""
 
-    soul_path: str = "~/.openjarvis/SOUL.md"
-    memory_path: str = "~/.openjarvis/MEMORY.md"
-    user_path: str = "~/.openjarvis/USER.md"
+    soul_path: str = str(DEFAULT_CONFIG_DIR / "SOUL.md")
+    memory_path: str = str(DEFAULT_CONFIG_DIR / "MEMORY.md")
+    user_path: str = str(DEFAULT_CONFIG_DIR / "USER.md")
     nudge_interval: int = 10
 
 
@@ -1463,13 +1463,13 @@ class SkillsConfig:
     """Configuration for agent-authored procedural skills."""
 
     enabled: bool = True
-    skills_dir: str = "~/.openjarvis/skills/"
+    skills_dir: str = str(DEFAULT_CONFIG_DIR / "skills")
     active: str = "*"
     auto_discover: bool = True
     auto_sync: bool = False
     nudge_interval: int = 15
     index_repo: str = "https://github.com/openjarvis/skill-index.git"
-    index_dir: str = "~/.openjarvis/skill-index/"
+    index_dir: str = str(DEFAULT_CONFIG_DIR / "skill-index")
     max_depth: int = 5
     sandbox_dangerous: bool = True
     sources: List[SkillSourceConfig] = field(default_factory=list)

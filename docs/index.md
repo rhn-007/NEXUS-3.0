@@ -51,7 +51,7 @@ NEXUS brings that stack together. It is a framework for local-first personal AI,
 
     !!! warning "macOS first launch"
 
-        Run `xattr -cr /Applications/OpenJarvis.app` if the app shows as "damaged".
+        Run `xattr -cr /Applications/NEXUS.app` if the app shows as "damaged".
 
 === "Python SDK"
 
@@ -92,9 +92,9 @@ NEXUS brings that stack together. It is a framework for local-first personal AI,
 
 ## Five Primitives for Personal AI
 
-OpenJarvis is built around five composable layers. Each has a clean interface and can be swapped independently.
+NEXUS is built around five composable layers. Each has a clean interface and can be swapped independently.
 
-1. **Intelligence** — Pick a model, or let OpenJarvis pick one for your hardware. Manages the full catalog of local models across providers.
+1. **Intelligence** — Pick a model, or let NEXUS pick one for your hardware. Manages the full catalog of local models across providers.
 2. **Engine** — The inference runtime: [Ollama](https://ollama.com), [vLLM](https://github.com/vllm-project/vllm), [SGLang](https://github.com/sgl-project/sglang), [llama.cpp](https://github.com/ggerganov/llama.cpp), cloud APIs, and more. Auto-detects your hardware and recommends the best fit.
 3. **Agents** — Multi-step reasoning with tool use. Eight built-in agent types from simple chat to orchestrated workflows.
 4. **Tools & Memory** — Web search, calculator, file I/O, code interpreter, retrieval, persistent local state, and any external MCP server.
@@ -154,7 +154,7 @@ OpenJarvis is built around five composable layers. Each has a clean interface an
 
     ---
 
-    Install OpenJarvis, configure your first engine, and run your first query.
+    Install NEXUS, configure your first engine, and run your first query.
 
 -   **[User Guide](user-guide/cli.md)**
 

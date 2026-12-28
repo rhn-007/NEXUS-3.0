@@ -16,7 +16,7 @@ NEXUS is a native desktop assistant. Its Tauri application starts and manages it
 !!! info "Backend required"
     Start the backend before opening the desktop app. The quickstart script handles everything:
     ```bash
-    git clone https://github.com/open-jarvis/NEXUS.git && cd NEXUS-3.0
+    git clone https://github.com/rhn-007/NEXUS-3.0.git && cd NEXUS-3.0
     ./scripts/quickstart.sh
     ```
 
@@ -62,7 +62,7 @@ The backend (Ollama, Python API server, inference) runs separately on your machi
 ### Build from source
 
 ```bash
-git clone https://github.com/open-jarvis/NEXUS.git
+git clone https://github.com/rhn-007/NEXUS-3.0.git
 cd NEXUS-3.0/frontend
 npm install
 npm run tauri build
@@ -80,7 +80,7 @@ your machine and the frontend connects via `localhost`.
 ### One-command setup
 
 ```bash
-git clone https://github.com/open-jarvis/NEXUS.git
+git clone https://github.com/rhn-007/NEXUS-3.0.git
 cd NEXUS-3.0
 ./scripts/quickstart.sh
 ```
@@ -100,7 +100,7 @@ If you prefer to run each step yourself:
 === "Step 1: Clone and install"
 
     ```bash
-    git clone https://github.com/open-jarvis/NEXUS.git
+    git clone https://github.com/rhn-007/NEXUS-3.0.git
     cd NEXUS-3.0
     uv sync --extra server
     cd frontend && npm install && cd ..
@@ -117,7 +117,7 @@ If you prefer to run each step yourself:
 === "Step 3: Start backend"
 
     ```bash
-    uv run jarvis serve --port 8000
+    uv run nexus serve --port 8000
     ```
 
 === "Step 4: Start frontend"
@@ -147,7 +147,7 @@ programmatically. Every feature is accessible from the terminal.
 ### Install
 
 ```bash
-git clone https://github.com/open-jarvis/NEXUS.git
+git clone https://github.com/rhn-007/NEXUS-3.0.git
 cd NEXUS-3.0
 uv sync
 ```
@@ -155,7 +155,7 @@ uv sync
 ### Verify
 
 ```bash
-jarvis --version
+nexus --version
 # jarvis, version 0.1.0
 ```
 
@@ -163,22 +163,22 @@ jarvis --version
 
 ```bash
 # Ask a question
-jarvis ask "What is the capital of France?"
+nexus ask "What is the capital of France?"
 
 # Use an agent with tools
-jarvis ask --agent orchestrator --tools calculator "What is 137 * 42?"
+nexus ask --agent orchestrator --tools calculator "What is 137 * 42?"
 
 # Start the API server
-jarvis serve --port 8000
+nexus serve --port 8000
 
 # Run diagnostics
-jarvis doctor
+nexus doctor
 
 # List available models
-jarvis model list
+nexus model list
 
 # Interactive chat
-jarvis chat
+nexus chat
 ```
 
 !!! info "Inference backend required"
@@ -195,7 +195,7 @@ For programmatic access, the `Jarvis` class provides a high-level sync API.
 ### Install
 
 ```bash
-git clone https://github.com/open-jarvis/NEXUS.git
+git clone https://github.com/rhn-007/NEXUS-3.0.git
 cd NEXUS-3.0
 uv sync
 ```

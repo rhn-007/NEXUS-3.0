@@ -78,7 +78,7 @@ if errorlevel 1 (
     goto :fail
 )
 where ollama >nul 2>&1
-if errorlevel 1 (
+if errorlevel 1 if not exist "%LOCALAPPDATA%\\Programs\\Ollama\\ollama.exe" (
     echo [ERROR] Ollama is required by the desktop backend but was not found.
     echo Install it from https://ollama.com/download and relaunch NEXUS.
     goto :fail
