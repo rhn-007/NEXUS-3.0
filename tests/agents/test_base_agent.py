@@ -159,7 +159,8 @@ class TestBuildMessages:
         messages = agent._build_messages("hello", system_prompt="Be helpful.")
         assert len(messages) == 2
         assert messages[0].role == Role.SYSTEM
-        assert messages[0].content == "Be helpful."
+        assert messages[0].content.startswith("Be helpful.")
+        assert 'Address the user as "Sir"' in messages[0].content
         assert messages[1].role == Role.USER
 
     def test_empty_config_default_no_system_message(self, monkeypatch):
@@ -172,8 +173,10 @@ class TestBuildMessages:
         engine = MagicMock()
         agent = _ConcreteAgent(engine, "m")
         messages = agent._build_messages("hello")
-        assert len(messages) == 1
-        assert messages[0].role == Role.USER
+        assert len(messages) == 2
+        assert messages[0].role == Role.SYSTEM
+        assert 'Address the user as "Sir"' in messages[0].content
+        assert messages[1].role == Role.USER
 
     def test_with_context(self):
         engine = MagicMock()
