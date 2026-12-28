@@ -50,6 +50,11 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    // Rust build output is large, transient, and may be locked by rustc/linker
+    // while Tauri is compiling. Vite must not watch it for frontend HMR.
+    watch: {
+      ignored: ['**/src-tauri/target/**'],
+    },
     proxy: {
       '/v1': process.env.VITE_API_URL || 'http://localhost:8000',
       '/health': process.env.VITE_API_URL || 'http://localhost:8000',
