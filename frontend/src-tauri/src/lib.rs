@@ -451,7 +451,7 @@ fn format_uv_sync_failure(
 fn format_uv_sync_spawn_error(root: &std::path::Path, uv_bin: &str, err: &str) -> String {
     format!(
         "Could not run `uv sync`: {}. Verify uv is installed at \
-         `{}` and the NEXUS-3.0 repo is at `{}`.",
+         `{}` and the NEXUS repository is at `{}`.",
         err,
         uv_bin,
         root.display(),
@@ -603,7 +603,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
             let mut s = status.lock().await;
             s.error = Some(format!(
                 "{} exists but is not a valid NEXUS-3.0 project. \
-                 Remove it and relaunch, or set OPENJARVIS_ROOT to the correct path.",
+                 Remove it and relaunch, or set NEXUS_ROOT to the correct path (OPENJARVIS_ROOT remains a compatibility alias).",
                 clone_target,
             ));
             return;
@@ -768,7 +768,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
     .stderr(std::process::Stdio::piped())
     .current_dir(root);
 
-    // Inject cloud API keys from ~/.openjarvis/cloud-keys.env
+    // Inject cloud API keys from the NEXUS_HOME data directory
     for (key, value) in read_cloud_keys() {
         cmd.env(&key, &value);
     }
@@ -812,7 +812,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
             format!(
                 "Jarvis server did not start. Check that:\n\
                  1. uv is installed ({})\n\
-                 2. The NEXUS-3.0 repo is at {}\n\
+                 2. The NEXUS repository is at {}\n\
                  3. Run 'uv sync' in that directory",
                 uv_bin,
                 root.display(),

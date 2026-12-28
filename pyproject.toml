@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "OpenJarvis"
-version = "0.1.1"
+name = "nexus-assistant"
+version = "1.0.1"
 description = "NEXUS 3.0 — modular personal AI assistant with composable intelligence primitives"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
 authors = [
-    {name = "Open Jarvis Contributors"},
+    {name = "NEXUS Contributors"},
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
