@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "OpenJarvis"
 version = "0.1.1"
-description = "OpenJarvis — modular AI assistant backend with composable intelligence primitives"
+description = "NEXUS 3.0 — modular personal AI assistant with composable intelligence primitives"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
@@ -138,12 +138,14 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/open-jarvis/OpenJarvis"
-Documentation = "https://open-jarvis.github.io/OpenJarvis/"
-Repository = "https://github.com/open-jarvis/OpenJarvis"
-Issues = "https://github.com/open-jarvis/OpenJarvis/issues"
+Homepage = "https://github.com/rhn-007/NEXUS-3.0"
+Documentation = "https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docs"
+Repository = "https://github.com/rhn-007/NEXUS-3.0"
+Issues = "https://github.com/rhn-007/NEXUS-3.0/issues"
 
 [project.scripts]
+# Keep the legacy `jarvis` entry point for compatibility with existing scripts.
+nexus = "openjarvis.cli:main"
 jarvis = "openjarvis.cli:main"
 
 [tool.hatch.build.targets.wheel]

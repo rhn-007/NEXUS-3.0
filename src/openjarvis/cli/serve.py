@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import logging
+import os
 import sys
+from pathlib import Path
 
 import click
 from rich.console import Console
@@ -335,7 +337,7 @@ def serve(
             from openjarvis.agents.manager import AgentManager
 
             am_db = config.agent_manager.db_path or str(
-                Path("~/.openjarvis/agents.db").expanduser()
+                Path(os.environ.get("NEXUS_HOME", str(Path.home() / ".openjarvis"))).expanduser() / "agents.db"
             )
             agent_manager = AgentManager(db_path=am_db)
         except Exception as exc:
@@ -402,15 +404,13 @@ def serve(
             logger.debug("Memory backend init failed: %s", exc)
 
     # --- Channel Gateway: API key, sessions, ChannelBridge ---
-    import os as _os
-
-    api_key = _os.environ.get("OPENJARVIS_API_KEY", "")
+    api_key = os.environ.get("OPENJARVIS_API_KEY", "")
     if not api_key:
         try:
             import tomllib
 
             _cfg_path = str(
-                __import__("pathlib").Path.home() / ".openjarvis" / "config.toml"
+                Path(os.environ.get("NEXUS_HOME", str(Path.home() / ".openjarvis"))).expanduser() / "config.toml"
             )
             with open(_cfg_path, "rb") as _f:
                 _raw = tomllib.load(_f)

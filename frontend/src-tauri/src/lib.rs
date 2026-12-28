@@ -191,15 +191,17 @@ fn resolve_bin(name: &str) -> String {
     name.to_string()
 }
 
-/// Find the OpenJarvis project root (contains pyproject.toml).
-/// Checks OPENJARVIS_ROOT env var, walks up from the executable, then
-/// probes common clone locations.
+/// Find the NEXUS project root (contains pyproject.toml).
+/// NEXUS_ROOT is preferred; OPENJARVIS_ROOT remains a compatibility alias.
+/// Then walk up from the executable and probe known clone locations.
 fn find_project_root() -> Option<std::path::PathBuf> {
-    // 1. Explicit env var override
-    if let Ok(root) = std::env::var("OPENJARVIS_ROOT") {
-        let path = std::path::PathBuf::from(&root);
-        if path.join("pyproject.toml").exists() {
-            return Some(path);
+    // 1. Explicit NEXUS root, with the legacy variable retained for compatibility.
+    for key in ["NEXUS_ROOT", "OPENJARVIS_ROOT"] {
+        if let Ok(root) = std::env::var(key) {
+            let path = std::path::PathBuf::from(&root);
+            if path.join("pyproject.toml").exists() {
+                return Some(path);
+            }
         }
     }
 
@@ -219,18 +221,18 @@ fn find_project_root() -> Option<std::path::PathBuf> {
     // 3. Fallback: well-known direct paths
     let home = home_dir();
     let direct = [
-        format!("{home}/OpenJarvis"),
-        format!("{home}/projects/hazy/OpenJarvis"),
-        format!("{home}/projects/OpenJarvis"),
-        format!("{home}/src/OpenJarvis"),
-        format!("{home}/Documents/OpenJarvis"),
-        format!("{home}/Desktop/OpenJarvis"),
-        format!("{home}/Developer/OpenJarvis"),
-        format!("{home}/dev/OpenJarvis"),
-        format!("{home}/Code/OpenJarvis"),
-        format!("{home}/code/OpenJarvis"),
-        format!("{home}/repos/OpenJarvis"),
-        format!("{home}/github/OpenJarvis"),
+        format!("{home}/NEXUS-3.0"),
+        format!("{home}/projects/hazy/NEXUS-3.0"),
+        format!("{home}/projects/NEXUS-3.0"),
+        format!("{home}/src/NEXUS-3.0"),
+        format!("{home}/Documents/NEXUS-3.0"),
+        format!("{home}/Desktop/NEXUS-3.0"),
+        format!("{home}/Developer/NEXUS-3.0"),
+        format!("{home}/dev/NEXUS-3.0"),
+        format!("{home}/Code/NEXUS-3.0"),
+        format!("{home}/code/NEXUS-3.0"),
+        format!("{home}/repos/NEXUS-3.0"),
+        format!("{home}/github/NEXUS-3.0"),
     ];
     for p in &direct {
         let path = std::path::PathBuf::from(p);
@@ -239,8 +241,8 @@ fn find_project_root() -> Option<std::path::PathBuf> {
         }
     }
 
-    // 4. Shallow scan: look for OpenJarvis one level inside common parent dirs.
-    //    This catches clones like ~/Documents/my-stuff/OpenJarvis without
+    // 4. Shallow scan: look for NEXUS-3.0 one level inside common parent dirs.
+    //    This catches clones like ~/Documents/my-stuff/NEXUS-3.0 without
     //    needing to enumerate every possible intermediate folder.
     let scan_parents = [
         format!("{home}/Documents"),
@@ -258,13 +260,13 @@ fn find_project_root() -> Option<std::path::PathBuf> {
         let parent_path = std::path::PathBuf::from(parent);
         if let Ok(entries) = std::fs::read_dir(&parent_path) {
             for entry in entries.flatten() {
-                let candidate = entry.path().join("OpenJarvis");
+                let candidate = entry.path().join("NEXUS-3.0");
                 if candidate.join("pyproject.toml").exists() {
                     return Some(candidate);
                 }
-                // Also check if the entry itself is OpenJarvis (case-insensitive match)
+                // Also check if the entry itself is NEXUS-3.0 (case-insensitive match)
                 if let Some(name) = entry.file_name().to_str() {
-                    if name.eq_ignore_ascii_case("openjarvis")
+                    if name.eq_ignore_ascii_case("nexus-3.0")
                         && entry.path().join("pyproject.toml").exists()
                     {
                         return Some(entry.path());
@@ -449,7 +451,7 @@ fn format_uv_sync_failure(
 fn format_uv_sync_spawn_error(root: &std::path::Path, uv_bin: &str, err: &str) -> String {
     format!(
         "Could not run `uv sync`: {}. Verify uv is installed at \
-         `{}` and the OpenJarvis repo is at `{}`.",
+         `{}` and the NEXUS-3.0 repo is at `{}`.",
         err,
         uv_bin,
         root.display(),
@@ -593,14 +595,14 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
             return;
         }
 
-        let target_path = std::path::PathBuf::from(home_dir()).join("OpenJarvis");
+        let target_path = std::path::PathBuf::from(home_dir()).join("NEXUS-3.0");
         let clone_target = target_path.display().to_string();
 
         // If the directory exists but is not a valid project, don't overwrite
         if target_path.exists() && !target_path.join("pyproject.toml").exists() {
             let mut s = status.lock().await;
             s.error = Some(format!(
-                "{} exists but is not a valid OpenJarvis project. \
+                "{} exists but is not a valid NEXUS-3.0 project. \
                  Remove it and relaunch, or set OPENJARVIS_ROOT to the correct path.",
                 clone_target,
             ));
@@ -609,7 +611,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
 
         {
             let mut s = status.lock().await;
-            s.detail = "Downloading OpenJarvis (first launch)...".into();
+            s.detail = "Downloading NEXUS (first launch)...".into();
         }
 
         let clone_result = tokio::process::Command::new(&git_bin)
@@ -617,7 +619,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
                 "clone",
                 "--depth",
                 "1",
-                "https://github.com/open-jarvis/OpenJarvis.git",
+                "https://github.com/rhn-007/NEXUS-3.0.git",
                 &clone_target,
             ])
             .stdout(std::process::Stdio::null())
@@ -633,8 +635,8 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
                     let stderr = String::from_utf8_lossy(&output.stderr);
                     let mut s = status.lock().await;
                     s.error = Some(format!(
-                        "Failed to download OpenJarvis: {}. \
-                         Clone manually: git clone https://github.com/open-jarvis/OpenJarvis.git {}",
+                        "Failed to download NEXUS: {}. \
+                         Clone manually: git clone https://github.com/rhn-007/NEXUS-3.0.git {}",
                         stderr.trim(),
                         clone_target,
                     ));
@@ -643,8 +645,8 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
                 Err(e) => {
                     let mut s = status.lock().await;
                     s.error = Some(format!(
-                        "Failed to download OpenJarvis: {}. \
-                         Clone manually: git clone https://github.com/open-jarvis/OpenJarvis.git {}",
+                        "Failed to download NEXUS: {}. \
+                         Clone manually: git clone https://github.com/rhn-007/NEXUS-3.0.git {}",
                         e, clone_target,
                     ));
                     return;
@@ -662,7 +664,8 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
         }
     }
 
-    // Kill any leftover server on our port from a previous run
+    // Never terminate a process that NEXUS did not start. If the backend
+    // port is occupied, report the conflict and let the user decide what to do.
     {
         let client = reqwest::Client::builder()
             .timeout(Duration::from_secs(2))
@@ -674,30 +677,12 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
             .await
             .is_ok()
         {
-            // Something is already listening — try to kill it
-            #[cfg(unix)]
-            {
-                let _ = tokio::process::Command::new("fuser")
-                    .args(["-k", &format!("{}/tcp", JARVIS_PORT)])
-                    .output()
-                    .await;
-                tokio::time::sleep(Duration::from_secs(2)).await;
-            }
-            #[cfg(target_os = "windows")]
-            {
-                // Find the PID holding the port via netstat, then kill it
-                if let Ok(output) = tokio::process::Command::new("cmd")
-                    .args(["/C", &format!(
-                        "for /f \"tokens=5\" %a in ('netstat -ano ^| findstr :{port} ^| findstr LISTENING') do taskkill /PID %a /F",
-                        port = JARVIS_PORT,
-                    )])
-                    .output()
-                    .await
-                {
-                    let _ = output; // best-effort
-                }
-                tokio::time::sleep(Duration::from_secs(2)).await;
-            }
+            let mut s = status.lock().await;
+            s.error = Some(format!(
+                "Port {} is already serving an API. NEXUS will not stop or modify that process. Close the service that owns this port, then relaunch NEXUS.",
+                JARVIS_PORT,
+            ));
+            return;
         }
     }
 
@@ -770,7 +755,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
     let mut cmd = tokio::process::Command::new(&uv_bin);
     cmd.args([
         "run",
-        "jarvis",
+        "nexus",
         "serve",
         "--port",
         &JARVIS_PORT.to_string(),
@@ -797,7 +782,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
             let mut s = status.lock().await;
             s.error = Some(format!(
                 "Could not start jarvis server: {}. \
-                 Make sure uv is installed (https://astral.sh/uv) and the OpenJarvis repo is cloned at {}",
+                 Make sure uv is installed (https://astral.sh/uv) and the NEXUS-3.0 repo is cloned at {}",
                 e,
                 root.display(),
             ));
@@ -827,7 +812,7 @@ async fn boot_backend(backend: SharedBackend, status: SharedStatus) {
             format!(
                 "Jarvis server did not start. Check that:\n\
                  1. uv is installed ({})\n\
-                 2. The OpenJarvis repo is at {}\n\
+                 2. The NEXUS-3.0 repo is at {}\n\
                  3. Run 'uv sync' in that directory",
                 uv_bin,
                 root.display(),
@@ -1075,7 +1060,7 @@ async fn fetch_models(api_url: String) -> Result<serde_json::Value, String> {
 
 #[tauri::command]
 async fn run_jarvis_command(args: Vec<String>) -> Result<String, String> {
-    let mut cmd_args = vec!["run".to_string(), "jarvis".to_string()];
+    let mut cmd_args = vec!["run".to_string(), "nexus".to_string()];
     cmd_args.extend(args);
     let uv_bin = resolve_bin("uv");
     let output = tokio::process::Command::new(&uv_bin)
@@ -1167,12 +1152,17 @@ async fn submit_savings(
 // Cloud API key management
 // ---------------------------------------------------------------------------
 
-/// Path to the cloud keys file (~/.openjarvis/cloud-keys.env).
+/// Resolve the per-user NEXUS data directory. The legacy directory remains
+/// the fallback for direct launches that do not define NEXUS_HOME.
+fn app_data_dir() -> std::path::PathBuf {
+    std::env::var("NEXUS_HOME")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|_| std::path::PathBuf::from(home_dir()).join(".openjarvis"))
+}
+
+/// Path to the cloud keys file in the NEXUS data directory.
 fn cloud_keys_path() -> std::path::PathBuf {
-    let home = home_dir();
-    std::path::PathBuf::from(home)
-        .join(".openjarvis")
-        .join("cloud-keys.env")
+    app_data_dir().join("cloud-keys.env")
 }
 
 /// Read cloud keys from disk and return as key=value pairs.
@@ -1347,9 +1337,7 @@ mod native_overlay {
     // ------------------------------------------------------------------
 
     fn conversation_path() -> std::path::PathBuf {
-        std::path::PathBuf::from(super::home_dir())
-            .join(".openjarvis")
-            .join("overlay-conversation.json")
+        super::app_data_dir().join("overlay-conversation.json")
     }
 
     pub fn load_conversation() -> String {
@@ -1715,7 +1703,7 @@ pub fn run() {
             let health = MenuItemBuilder::with_id("health", "Health: starting...")
                 .enabled(false)
                 .build(app)?;
-            let quit = MenuItemBuilder::with_id("quit", "Quit OpenJarvis").build(app)?;
+            let quit = MenuItemBuilder::with_id("quit", "Quit NEXUS").build(app)?;
 
             let menu = MenuBuilder::new(app)
                 .item(&show)
@@ -1727,7 +1715,7 @@ pub fn run() {
 
             let _tray = TrayIconBuilder::with_id("main")
                 .icon(app.default_window_icon().unwrap().clone())
-                .tooltip("OpenJarvis")
+                .tooltip("NEXUS")
                 .menu(&menu)
                 .on_menu_event(move |app, event| match event.id().as_ref() {
                     "show" => {
@@ -1806,7 +1794,7 @@ pub fn run() {
             get_overlay_conversation,
         ])
         .build(tauri::generate_context!())
-        .expect("error while building OpenJarvis Desktop")
+        .expect("error while building NEXUS Desktop")
         .run(move |_app, event| {
             if let tauri::RunEvent::ExitRequested { .. } = event {
                 let b = backend.clone();

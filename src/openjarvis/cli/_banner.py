@@ -1,31 +1,26 @@
-"""Startup banner — arc-reactor logo + OpenJarvis wordmark."""
-
-# ruff: noqa: E501 — Rich markup tags inflate source-line length; the rendered
-# banner stays under 80 displayed columns.
+"""NEXUS startup banner — a compact neural-core mark and wordmark."""
 
 from __future__ import annotations
 
-# Reactor on the left (5 lines, ~12 cols) + small ASCII wordmark on the right.
-# Last line carries the tagline so the whole block stays under 8 lines / 80 cols.
 _BANNER_LINES = (
-    r"   [blue]╭─────╮[/blue]      [bold bright_blue] ___                  _                 _    [/]",
-    r"  [blue]╱[/blue] [bright_blue]╭───╮[/bright_blue] [blue]╲[/blue]    [bold bright_blue]/ _ \ _ __  ___ _ _  | | __ _ _ ___  _(_)___[/]",
-    r" [blue]│[/blue]  [bright_blue]│[/bright_blue] [bold bright_white]◉[/] [bright_blue]│[/bright_blue]  [blue]│[/blue]  [bold bright_blue]| | | | '_ \/ -_) ' \ | |/ _` | '_\ V /| (_-<[/]",
-    r"  [blue]╲[/blue] [bright_blue]╰───╯[/bright_blue] [blue]╱[/blue]    [bold bright_blue]\___/| .__/\___|_||_||_|\__,_|_|  \_/ |_/__/[/]",
-    r"   [blue]╰─────╯[/blue]          [dim]|_|[/dim]     [cyan]Private AI on your machine[/cyan]",
+    r"   [bright_yellow]╭─────╮[/bright_yellow]      [bold bright_white]N   N  EEEEE  X   X  U   U  SSSS[/]",
+    r"  [bright_yellow]╱[/bright_yellow] [bright_yellow]╭───╮[/bright_yellow] [bright_yellow]╲[/bright_yellow]    [bold bright_white]NN  N  E       X X   U   U  S[/]",
+    r" [bright_yellow]│[/bright_yellow]  [bright_white]◉[/]  [bright_yellow]│[/bright_yellow]  [bold bright_white]N N N  EEEE     X    U   U  SSS[/]",
+    r"  [bright_yellow]╲[/bright_yellow] [bright_yellow]╰───╯[/bright_yellow] [bright_yellow]╱[/bright_yellow]    [bold bright_white]N  NN  E       X X   U   U    S[/]",
+    r"   [bright_yellow]╰─────╯[/bright_yellow]      [bold bright_white]N   N  EEEEE  X   X   UUU   SSSS[/]  [dim]Personal AI on your machine[/]",
 )
 
 _PLAIN_BANNER = (
-    r"   ╭─────╮       ___                  _                 _    ",
-    r"  ╱ ╭───╮ ╲     / _ \ _ __  ___ _ _  | | __ _ _ ___  _(_)___ ",
-    r" │  │ ◉ │  │   | | | | '_ \/ -_) ' \ | |/ _` | '_\ V /| (_-< ",
-    r"  ╲ ╰───╯ ╱     \___/| .__/\___|_||_||_|\__,_|_|  \_/ |_/__/ ",
-    r"   ╰─────╯           |_|     Private AI on your machine     ",
+    "   ╭─────╮      N   N  EEEEE  X   X  U   U  SSSS",
+    "  ╱ ╭───╮ ╲     NN  N  E       X X   U   U  S",
+    " │  ◉  │  │     N N N  EEEE     X    U   U  SSS",
+    "  ╲ ╰───╯ ╱     N  NN  E       X X   U   U    S",
+    "   ╰─────╯      N   N  EEEEE  X   X   UUU   SSSS  Personal AI on your machine",
 )
 
 
 def print_banner(quiet: bool = False) -> None:
-    """Print the OpenJarvis startup banner. No-op when quiet."""
+    """Print the NEXUS startup banner. No-op when quiet."""
     if quiet:
         return
     try:

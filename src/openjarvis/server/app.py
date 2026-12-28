@@ -1,4 +1,4 @@
-"""FastAPI application factory for the OpenJarvis API server."""
+"""FastAPI application factory for the NEXUS API server."""
 
 from __future__ import annotations
 
@@ -176,8 +176,8 @@ def create_app(
         Optional JarvisConfig for other settings.
     """
     app = FastAPI(
-        title="OpenJarvis API",
-        description="OpenAI-compatible API server for OpenJarvis",
+        title="NEXUS API",
+        description="OpenAI-compatible API server for NEXUS",
         version="0.1.0",
     )
 

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" role="img" aria-labelledby="title desc">
+  <title id="title">NEXUS</title>
+  <desc id="desc">NEXUS neural-core mark and wordmark</desc>
+  <defs>
+    <radialGradient id="core" cx="50%" cy="45%" r="65%">
+      <stop offset="0" stop-color="#fff9dc"/>
+      <stop offset=".32" stop-color="#ffd36a"/>
+      <stop offset=".72" stop-color="#ff7a18"/>
+      <stop offset="1" stop-color="#b93808"/>
+    </radialGradient>
+    <linearGradient id="type" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8e8"/>
+      <stop offset=".48" stop-color="#ffc35c"/>
+      <stop offset="1" stop-color="#ff741b"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(10 10)" fill="none" stroke="#ff8b2a" stroke-width="2.2" opacity=".9">
+    <circle cx="50" cy="50" r="43" opacity=".35"/>
+    <ellipse cx="50" cy="50" rx="43" ry="17" transform="rotate(48 50 50)" opacity=".7"/>
+    <ellipse cx="50" cy="50" rx="43" ry="17" transform="rotate(-48 50 50)" opacity=".7"/>
+    <path d="M50 3v94M3 50h94" opacity=".28"/>
+  </g>
+  <circle cx="60" cy="60" r="18" fill="url(#core)"/>
+  <circle cx="60" cy="60" r="7" fill="#fff9e8"/>
+  <g fill="#ffb34f">
+    <circle cx="18" cy="34" r="2.2"/><circle cx="96" cy="24" r="2"/><circle cx="105" cy="78" r="2.5"/><circle cx="32" cy="101" r="1.8"/>
+  </g>
+  <text x="132" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="5" fill="url(#type)">NEXUS</text>
+</svg>

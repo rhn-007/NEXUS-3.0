@@ -33,7 +33,7 @@ except ModuleNotFoundError:
 # Hardware dataclasses
 # ---------------------------------------------------------------------------
 
-DEFAULT_CONFIG_DIR = Path.home() / ".openjarvis"
+DEFAULT_CONFIG_DIR = Path(os.environ.get("NEXUS_HOME", str(Path.home() / ".openjarvis"))).expanduser()
 DEFAULT_CONFIG_PATH = DEFAULT_CONFIG_DIR / "config.toml"
 
 
