@@ -114,23 +114,19 @@ if not exist "%UV_PROJECT_ENVIRONMENT%\Scripts\python.exe" (
 
 echo.
 echo [INFO] Checking frontend dependencies...
-if not exist "%NEXUS_ROOT%\frontend\node_modules\.package-lock.json" (
-    echo [INFO] Installing frontend dependencies with npm ci...
-    pushd "%NEXUS_ROOT%\frontend"
-    call npm ci
-    if errorlevel 1 (
-        popd
-        echo [ERROR] Frontend dependency installation failed.
-        popd
-        goto :fail
-    )
+if exist "%NEXUS_ROOT%\frontend\node_modules\.package-lock.json" goto :frontend_ready
+
+echo [INFO] Installing frontend dependencies with npm ci...
+pushd "%NEXUS_ROOT%\frontend"
+call npm ci
+if errorlevel 1 (
     popd
-    if not exist "%NEXUS_ROOT%\frontend\node_modules\.package-lock.json" (
-        echo [ERROR] Frontend dependency installation failed.
-        popd
-        goto :fail
-    )
+    echo [ERROR] Frontend dependency installation failed.
+    popd
+    goto :fail
 )
+popd
+:frontend_ready
 
 echo.
 echo [INFO] Starting the NEXUS Tauri desktop application...
