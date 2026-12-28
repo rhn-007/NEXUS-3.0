@@ -294,8 +294,9 @@ impl ChildHandle {
         // while never targeting processes that were not launched by NEXUS.
         #[cfg(target_os = "windows")]
         if let Some(pid) = self.child.id() {
+            let pid_arg = pid.to_string();
             let _ = tokio::process::Command::new("taskkill")
-                .args(["/PID", &pid.to_string(), "/T", "/F"])
+                .args(["/PID", pid_arg.as_str(), "/T", "/F"])
                 .output()
                 .await;
         }
