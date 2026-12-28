@@ -136,14 +136,14 @@ NEXUS ships with eight built-in agents across three execution modes (on-demand, 
 
 See the [User Guide](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docsuser-guide/morning-digest/) and [Tutorials](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docstutorials/) for detailed setup instructions.
 
-Full documentation — including Docker deployment, cloud engines, development setup, and tutorials — at **[open-jarvis.github.io/NEXUS](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docs)**.
+Full documentation — including Docker deployment, cloud engines, development setup, and tutorials — at **[NEXUS documentation](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docs)**.
 
 ## Community
 
 - **GitHub:** [github.com/open-jarvis/NEXUS](https://github.com/rhn-007/NEXUS-3.0)
 - **Discord:** [discord.gg/YZZRxCAhmm](https://discord.gg/YZZRxCAhmm)
 - **X / Twitter:** [@NEXUSAI](https://x.com/NEXUSAI)
-- **Docs:** [open-jarvis.github.io/NEXUS](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docs)
+- **Docs:** [NEXUS documentation](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docs)
 
 ## Contributing
 
