@@ -154,8 +154,29 @@ class BaseAgent(ABC):
                 effective_system_prompt = cfg.agent.default_system_prompt or None
             except Exception:
                 effective_system_prompt = None
+        addressing_instruction = (
+            "## How to Address the User\\n\\n"
+            "Address the user as \\"Sir\\" naturally and respectfully. "
+            "Use the honorific occasionally when it fits, but do not force it "
+            "into every sentence. Do not use the user's name or another form "
+            "of address unless they explicitly request it."
+        )
         if effective_system_prompt:
+            effective_system_prompt = (
+                effective_system_prompt.rstrip()
+                + "\\n\\n"
+                + addressing_instruction
+            )
             messages.append(Message(role=Role.SYSTEM, content=effective_system_prompt))
+        elif _context_has_system:
+            # Preserve the caller-provided system prompt and add only the
+            # addressing preference; do not replace any existing instructions.
+            for message in context.conversation.messages:
+                if message.role == Role.SYSTEM:
+                    message.content = message.content.rstrip() + "\\n\\n" + addressing_instruction
+                    break
+        else:
+            messages.append(Message(role=Role.SYSTEM, content=addressing_instruction))
         if context and context.conversation.messages:
             messages.extend(context.conversation.messages)
         messages.append(Message(role=Role.USER, content=input))
