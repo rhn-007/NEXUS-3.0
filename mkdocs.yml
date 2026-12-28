@@ -1,12 +1,11 @@
-site_name: OpenJarvis
-site_url: https://open-jarvis.github.io/OpenJarvis/
+site_name: NEXUS 3.0
 site_description: Personal AI, On Personal Devices
-site_author: OpenJarvis Contributors
-repo_url: https://github.com/open-jarvis/OpenJarvis
-repo_name: open-jarvis/OpenJarvis
+site_author: NEXUS Contributors
+repo_url: https://github.com/rhn-007/NEXUS-3.0
+repo_name: rhn-007/NEXUS-3.0
 edit_uri: edit/main/docs/
 
-copyright: Copyright &copy; 2026 OpenJarvis Contributors
+copyright: Copyright &copy; 2026 NEXUS Contributors
 
 theme:
   name: material

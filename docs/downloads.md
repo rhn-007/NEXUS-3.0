@@ -1,54 +1,47 @@
 ---
 title: Downloads
-description: Download the OpenJarvis desktop app, browser app, CLI, or Python SDK
+description: Get NEXUS 3.0 for Windows or build the desktop application from source
 ---
 
 # Downloads
 
-OpenJarvis runs entirely on your hardware. Choose the interface that fits your workflow.
+NEXUS runs on your hardware. Choose the interface that fits your workflow.
 
 ---
 
 ## Desktop App
 
-The desktop app is a native window for the OpenJarvis chat UI. All inference and backend
-processing happens on your local machine — the app connects to the backend you start locally.
+NEXUS is a native desktop assistant. Its Tauri application starts and manages its own backend services.
 
 !!! info "Backend required"
     Start the backend before opening the desktop app. The quickstart script handles everything:
     ```bash
-    git clone https://github.com/open-jarvis/OpenJarvis.git && cd OpenJarvis
+    git clone https://github.com/open-jarvis/NEXUS.git && cd NEXUS-3.0
     ./scripts/quickstart.sh
     ```
 
 ### Download
 
-| Platform | Download | Notes |
-|----------|----------|-------|
-| macOS (Universal) | [:material-download: **OpenJarvis.dmg**](https://github.com/open-jarvis/OpenJarvis/releases/download/desktop-v1.0.2/OpenJarvis_1.0.1_universal.dmg) | Apple Silicon + Intel |
-| Windows (64-bit) | [:material-download: **OpenJarvis-setup.exe**](https://github.com/open-jarvis/OpenJarvis/releases/download/desktop-v1.0.2/OpenJarvis_1.0.1_x64-setup.exe) | Windows 10+ |
-| Linux (DEB) | [:material-download: **OpenJarvis.deb**](https://github.com/open-jarvis/OpenJarvis/releases/download/desktop-v1.0.2/OpenJarvis_1.0.1_amd64.deb) | Ubuntu, Debian |
-| Linux (RPM) | [:material-download: **OpenJarvis.rpm**](https://github.com/open-jarvis/OpenJarvis/releases/download/desktop-v1.0.2/OpenJarvis-1.0.1-1.x86_64.rpm) | Fedora, RHEL |
-| Linux (AppImage) | [:material-download: **OpenJarvis.AppImage**](https://github.com/open-jarvis/OpenJarvis/releases/download/desktop-v1.0.2/OpenJarvis_1.0.1_amd64.AppImage) | Any distro |
-
-!!! tip "All releases"
-    Browse all versions on the [GitHub Releases](https://github.com/open-jarvis/OpenJarvis/releases) page.
+| Platform | How to get NEXUS | Notes |
+|----------|------------------|-------|
+| Windows (64-bit) | Clone the [NEXUS 3.0 repository](https://github.com/rhn-007/NEXUS-3.0) and double-click [`NEXUS.bat`](https://github.com/rhn-007/NEXUS-3.0/blob/andrew/hybrid-paradigms/NEXUS.bat) | Native Tauri desktop launcher |
+| Other platforms | [NEXUS 3.0 GitHub Releases](https://github.com/rhn-007/NEXUS-3.0/releases) | Published installers will be listed here |
 
 ### macOS: "app is damaged" fix
 
 macOS Gatekeeper quarantines apps downloaded from the internet that aren't notarized
-by Apple. If you see **"OpenJarvis is damaged and can't be opened"**, run this in
+by Apple. If you see **"NEXUS is damaged and can't be opened"**, run this in
 Terminal to clear the quarantine flag:
 
 ```bash
-xattr -cr /Applications/OpenJarvis.app
+xattr -cr /Applications/NEXUS.app
 ```
 
 Then open the app normally. If you installed from the DMG but haven't moved it to
 `/Applications` yet, point the command at wherever the `.app` bundle is:
 
 ```bash
-xattr -cr ~/Downloads/OpenJarvis.app
+xattr -cr ~/Downloads/NEXUS.app
 ```
 
 !!! note
@@ -69,8 +62,8 @@ The backend (Ollama, Python API server, inference) runs separately on your machi
 ### Build from source
 
 ```bash
-git clone https://github.com/open-jarvis/OpenJarvis.git
-cd OpenJarvis/desktop
+git clone https://github.com/open-jarvis/NEXUS.git
+cd NEXUS-3.0/frontend
 npm install
 npm run tauri build
 ```
@@ -87,8 +80,8 @@ your machine and the frontend connects via `localhost`.
 ### One-command setup
 
 ```bash
-git clone https://github.com/open-jarvis/OpenJarvis.git
-cd OpenJarvis
+git clone https://github.com/open-jarvis/NEXUS.git
+cd NEXUS-3.0
 ./scripts/quickstart.sh
 ```
 
@@ -107,8 +100,8 @@ If you prefer to run each step yourself:
 === "Step 1: Clone and install"
 
     ```bash
-    git clone https://github.com/open-jarvis/OpenJarvis.git
-    cd OpenJarvis
+    git clone https://github.com/open-jarvis/NEXUS.git
+    cd NEXUS-3.0
     uv sync --extra server
     cd frontend && npm install && cd ..
     ```
@@ -148,14 +141,14 @@ Then open [http://localhost:5173](http://localhost:5173).
 
 ## CLI
 
-The command-line interface is the fastest way to interact with OpenJarvis
+The command-line interface is the fastest way to interact with NEXUS
 programmatically. Every feature is accessible from the terminal.
 
 ### Install
 
 ```bash
-git clone https://github.com/open-jarvis/OpenJarvis.git
-cd OpenJarvis
+git clone https://github.com/open-jarvis/NEXUS.git
+cd NEXUS-3.0
 uv sync
 ```
 
@@ -202,8 +195,8 @@ For programmatic access, the `Jarvis` class provides a high-level sync API.
 ### Install
 
 ```bash
-git clone https://github.com/open-jarvis/OpenJarvis.git
-cd OpenJarvis
+git clone https://github.com/open-jarvis/NEXUS.git
+cd NEXUS-3.0
 uv sync
 ```
 

@@ -1,5 +1,5 @@
 ---
-title: OpenJarvis
+title: NEXUS 3.0
 description: Personal AI, On Personal Devices
 search:
   boost: 2
@@ -10,17 +10,17 @@ hide:
 # Personal AI, On Personal Devices
 
 <p class="hero-tagline">
-OpenJarvis is a research framework for composable, on-device AI systems.
+NEXUS 3.0 is a personal AI assistant built on a modular, local-first framework.
 Build personal AI that runs on your hardware. Cloud APIs are optional.
 </p>
 
 ---
 
-## Why OpenJarvis?
+## Why NEXUS?
 
 Personal AI agents are exploding in popularity, but nearly all of them still route intelligence through cloud APIs. Your "personal" AI continues to depend on someone else's server. At the same time, our [Intelligence Per Watt](https://www.intelligence-per-watt.ai/) research showed that local language models already handle 88.7% of single-turn chat and reasoning queries, with intelligence efficiency improving 5.3× from 2023 to 2025. The models and hardware are increasingly ready. What has been missing is the software stack to make local-first personal AI practical.
 
-OpenJarvis is that stack. It is a framework for local-first personal AI, built around three core ideas: shared primitives for building on-device agents; evaluations that treat energy, FLOPs, latency, and dollar cost as first-class constraints alongside accuracy; and a learning loop that improves models using local trace data. The goal is simple: make it possible to build personal AI agents that run locally by default, calling the cloud only when truly necessary. OpenJarvis aims to be both a research platform and a production foundation for local AI, in the spirit of PyTorch.
+NEXUS brings that stack together. It is a framework for local-first personal AI, built around three core ideas: shared primitives for building on-device agents; evaluations that treat energy, FLOPs, latency, and dollar cost as first-class constraints alongside accuracy; and a learning loop that improves models using local trace data. The goal is simple: make it possible to build personal AI agents that run locally by default, calling the cloud only when truly necessary. NEXUS combines those capabilities in a practical desktop assistant while preserving the framework's modular architecture.
 
 ---
 
@@ -31,8 +31,8 @@ OpenJarvis is that stack. It is a framework for local-first personal AI, built a
     Run the full chat UI locally with one script:
 
     ```bash
-    git clone https://github.com/open-jarvis/OpenJarvis.git
-    cd OpenJarvis
+    git clone https://github.com/rhn-007/NEXUS-3.0.git
+    cd NEXUS-3.0
     ./scripts/quickstart.sh
     ```
 
@@ -41,22 +41,11 @@ OpenJarvis is that stack. It is a framework for local-first personal AI, built a
 
 === "Desktop App"
 
-    The desktop app is a native window for the OpenJarvis UI.
-    The backend (Ollama + inference) runs on your machine — start it first, then open the app.
+    The NEXUS desktop app is a native Tauri application. On Windows, clone the NEXUS 3.0 repository and double-click `NEXUS.bat`; the launcher prepares the isolated environment and starts the desktop app and its backend.
 
-    **Step 1.** Start the backend:
+    **Windows:** clone [NEXUS 3.0](https://github.com/rhn-007/NEXUS-3.0), then double-click `NEXUS.bat` in the repository root. The launcher checks prerequisites, syncs the locked Python environment, installs frontend packages when needed, and starts the Tauri desktop app.
 
-    ```bash
-    git clone https://github.com/open-jarvis/OpenJarvis.git
-    cd OpenJarvis
-    ./scripts/quickstart.sh
-    ```
-
-    **Step 2.** Download and open the desktop app:
-
-    [Download for macOS](https://github.com/open-jarvis/OpenJarvis/releases/download/desktop-v1.0.2/OpenJarvis_1.0.1_universal.dmg){ .md-button .md-button--primary }
-
-    Also available for [Windows](https://github.com/open-jarvis/OpenJarvis/releases/download/desktop-v1.0.2/OpenJarvis_1.0.1_x64-setup.exe), [Linux (DEB)](https://github.com/open-jarvis/OpenJarvis/releases/download/desktop-v1.0.2/OpenJarvis_1.0.1_amd64.deb), and [Linux (RPM)](https://github.com/open-jarvis/OpenJarvis/releases/download/desktop-v1.0.2/OpenJarvis-1.0.1-1.x86_64.rpm). See the [Downloads](downloads.md) page for details.
+    For other platforms and source builds, see the [Downloads](downloads.md) page.
 
     The app connects to `http://localhost:8000` automatically.
 
@@ -89,14 +78,14 @@ OpenJarvis is that stack. It is a framework for local-first personal AI, built a
 === "CLI"
 
     ```bash
-    jarvis ask "What is the capital of France?"
+    nexus ask "What is the capital of France?"
 
-    jarvis ask --agent orchestrator --tools calculator "What is 137 * 42?"
+    nexus ask --agent orchestrator --tools calculator "What is 137 * 42?"
 
-    jarvis serve --port 8000
+    nexus serve --port 8000
 
-    jarvis memory index ./docs/
-    jarvis memory search "configuration options"
+    nexus memory index ./docs/
+    nexus memory search "configuration options"
     ```
 
 ---
