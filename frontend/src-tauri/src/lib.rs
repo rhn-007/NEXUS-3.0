@@ -293,12 +293,14 @@ impl ChildHandle {
         // This prevents uv/Python descendants from surviving a desktop exit,
         // while never targeting processes that were not launched by NEXUS.
         #[cfg(target_os = "windows")]
-        if let Some(pid) = self.child.id() {
-            let pid_arg = pid.to_string();
-            let _ = tokio::process::Command::new("taskkill")
-                .args(["/PID", pid_arg.as_str(), "/T", "/F"])
-                .output()
-                .await;
+        if matches!(self.child.try_wait(), Ok(None)) {
+            if let Some(pid) = self.child.id() {
+                let pid_arg = pid.to_string();
+                let _ = tokio::process::Command::new("taskkill")
+                    .args(["/PID", pid_arg.as_str(), "/T", "/F"])
+                    .output()
+                    .await;
+            }
         }
         let _ = self.child.kill().await;
     }
