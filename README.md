@@ -1,79 +1,195 @@
 <div align="center">
-  <img alt="NEXUS" src="assets/nexus-horizontal.svg" width="460">
+  <img alt="NEXUS" src="assets/nexus-horizontal.svg" width="400">
 
-  <p><i>Personal intelligence. On your machine.</i></p>
-  <p><strong>NEXUS 3.0</strong> — a local-first AI assistant for chat, agents, research, memory, tools, and model integrations.</p>
-  <a href="https://github.com/rhn-007/NEXUS-3.0">GitHub repository</a>
+  <p><i>Personal AI, On Personal Devices.</i></p>
+
+  <p>
+    <a href="https://scalingintelligence.stanford.edu/blogs/openjarvis/"><img src="https://img.shields.io/badge/project-NEXUS-blue" alt="Project"></a>
+    <a href="https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docs"><img src="https://img.shields.io/badge/docs-mkdocs-blue" alt="Docs"></a>
+    <img src="https://img.shields.io/badge/python-%3E%3D3.10-blue" alt="Python">
+    <img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="License">
+    <a href="https://github.com/rhn-007/NEXUS-3.0/discussions"><img src="https://img.shields.io/badge/discord-join-7289da?logo=discord&logoColor=white" alt="Discord"></a>
+    <a href="https://github.com/rhn-007/NEXUS-3.0"><img src="https://img.shields.io/badge/X-@NEXUSAI-black?logo=x&logoColor=white" alt="X / Twitter"></a>
+  </p>
 </div>
 
 ---
 
-## What is NEXUS?
+> **[Documentation](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docs)**
+>
+> **[Project Site](https://scalingintelligence.stanford.edu/blogs/openjarvis/)**
+>
+> **[Leaderboard](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docsleaderboard/)**
+>
+> **[Roadmap](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docsdevelopment/roadmap/)**
 
-NEXUS is a modular personal AI assistant designed to run on your own hardware. It brings together local and cloud model integrations, agent execution, tool use, research workflows, persistent memory, and system observability in one application.
+## Why NEXUS?
 
-The NEXUS 3.0 desktop experience is built with Tauri, React, and a Python API backend. The underlying framework and its existing capabilities remain intact; this repository adds the NEXUS application identity and Windows launch workflow without replacing the agent, inference, memory, research, or tool systems.
+Personal AI agents are exploding in popularity, but nearly all of them still route intelligence through cloud APIs. Your "personal" AI continues to depend on someone else's server. At the same time, our [Intelligence Per Watt](https://www.intelligence-per-watt.ai/) research showed that local language models already handle 88.7% of single-turn chat and reasoning queries, with intelligence efficiency improving 5.3× from 2023 to 2025. The models and hardware are increasingly ready. What has been missing is the software stack to make local-first personal AI practical.
 
-## Windows desktop
+NEXUS brings that stack together. It is a framework for local-first personal AI, built around three core ideas: shared primitives for building on-device agents; evaluations that treat energy, FLOPs, latency, and dollar cost as first-class constraints alongside accuracy; and a learning loop that improves models using local trace data. The goal is simple: make it possible to build personal AI agents that run locally by default, calling the cloud only when truly necessary. NEXUS combines those capabilities in a practical personal assistant while preserving the framework’s modular architecture.
+
+## Installation
+
+**Windows desktop (NEXUS 3.0):**
 
 1. Install [uv](https://docs.astral.sh/uv/), [Node.js 20 or newer](https://nodejs.org/), [Rust](https://www.rust-lang.org/tools/install), and [Ollama](https://ollama.com/download).
-2. Open the NEXUS 3.0 repository folder.
+2. Clone this repository and open its folder.
 3. Double-click **`NEXUS.bat`**.
 
-The launcher uses the repository's `uv.lock` and `frontend/package-lock.json`, prepares the project-local Python environment, installs frontend packages when needed, and starts the Tauri desktop application. The desktop application owns its backend and inference-service startup; the launcher does not start a second backend or terminate unrelated services.
+The launcher uses the checked-in `uv.lock` and `frontend/package-lock.json`, creates a repository-local Python environment, installs frontend dependencies when needed, and starts the Tauri desktop application. The Tauri app owns backend startup and stops only the child processes it launched.
 
-The first launch can take longer while dependencies and the configured model are prepared. Startup diagnostics remain visible in the terminal.
-
-## Development setup
-
-### Python backend
+**Developer setup:**
 
 ```powershell
 uv sync --locked --extra server --extra inference-cloud --extra inference-google
-uv run nexus --help
-uv run nexus serve --port 8000
-```
-
-The legacy `jarvis` command remains available as a compatibility alias for existing scripts and integrations.
-
-### Frontend
-
-```powershell
 cd frontend
 npm ci
-npm run build
-```
-
-### Tauri desktop
-
-```powershell
-cd frontend
 npm run tauri -- dev
 ```
 
-## Core capabilities
+The first run may take longer while Python packages, frontend packages, and the configured inference model are prepared.
 
-- **Agent execution:** built-in agents, orchestration, scheduling, and multi-step execution.
-- **Model integrations:** local inference and supported cloud providers.
-- **Tool execution:** extensible tools, connectors, and integrations.
-- **Research:** multi-hop research workflows and cited results.
-- **Memory:** persistent storage, retrieval, and context injection.
-- **Observability:** traces, telemetry, energy measurements, and dashboards.
-- **Desktop integration:** native Tauri window, system tray, notifications, and overlay features.
+## Quick Start
 
-## Project layout
+**Windows:** double-click `NEXUS.bat` in the repository root.
 
-- `src/openjarvis/` — Python framework and backend implementation. The import path is intentionally retained for compatibility.
-- `frontend/` — React frontend and Tauri desktop application.
-- `rust/` — Rust extensions and supporting crates.
-- `configs/` — application and example configuration.
-- `tests/` — existing automated test suite.
-- `NEXUS.bat` — Windows desktop launcher.
+**Python CLI:**
 
-## Configuration and environment isolation
+```powershell
+uv sync --locked --extra server
+uv run nexus --help
+uv run nexus
+```
 
-The Windows launcher sets `NEXUS_ROOT`, `NEXUS_HOME`, and `UV_PROJECT_ENVIRONMENT` for this checkout. Python dependencies are installed in the repository-local `.venv`; NEXUS application data is stored separately under the current Windows user's local application data directory. Legacy package, module, and API identifiers are retained where they are part of the existing compatibility surface.
+`nexus init --preset <name>` switches to a starter config. Available presets: `morning-digest-mac`, `morning-digest-linux`, `morning-digest-minimal`, `deep-research`, `code-assistant`, `scheduled-monitor`, `chat-simple`.
+
+## Starter Configs
+
+Install any preset with one command:
+
+```bash
+uv run nexus init --preset morning-digest-mac   # or any preset below
+```
+
+> Prefix every `nexus ...` invocation with `uv run`, or activate the venv first (`source .venv/bin/activate`) so plain `nexus ...` works for the rest of your shell session.
+
+| Preset | Use Case | What it does |
+|--------|----------|-------------|
+| `morning-digest-mac` | Daily Briefing (Mac) | Spoken briefing from email, calendar, health, news with Jarvis voice |
+| `morning-digest-linux` | Daily Briefing (Linux) | Same, with vLLM support for GPU servers |
+| `morning-digest-minimal` | Daily Briefing (minimal) | Just Gmail + Calendar, runs on any machine |
+| `deep-research` | Research Assistant | Multi-hop research across indexed docs with citations |
+| `code-assistant` | Code Companion | Agent with code execution, file I/O, and shell access |
+| `scheduled-monitor` | Persistent Monitor | Stateful agent that runs on a schedule with memory |
+| `chat-simple` | Simple Chat | Lightweight conversation, no tools needed |
+
+```bash
+# Example: Morning Digest on Mac
+uv run nexus init --preset morning-digest-mac
+uv run nexus connect gdrive          # one OAuth flow covers Gmail, Calendar, Tasks
+uv run nexus digest --fresh          # generate and play your first briefing
+
+# Example: Deep Research
+uv run nexus init --preset deep-research
+uv run nexus memory index ./docs/    # requires the Rust extension — see Setup above
+uv run nexus ask "Summarize all emails about Project X"
+```
+
+### Skills
+
+Skills teach agents how to better use tools and improve their reasoning. Every skill is a tool — agents discover them from a catalog and invoke them on demand.
+
+```bash
+# Install skills from public sources
+nexus skill install hermes:arxiv
+nexus skill sync hermes --category research
+
+# Use skills with any agent
+nexus ask "Use the code-explainer skill to explain this Python code: for i in range(5): print(i*2)"
+
+# Optimize skills from your trace history
+nexus optimize skills --policy dspy
+
+# Benchmark the impact
+nexus bench skills --max-samples 5 --seeds 42
+```
+
+Import from [Hermes Agent](https://github.com/NousResearch/hermes-agent) (~150 skills), [OpenClaw](https://github.com/openclaw/skills) (~13,700 community skills), or any GitHub repo. Skills follow the [agentskills.io](https://agentskills.io/specification) open standard.
+
+See the [Skills User Guide](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docsuser-guide/skills/) and [Skills Tutorial](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docstutorials/skills-workflow/) for details.
+
+### Built-in Agents
+
+NEXUS ships with eight built-in agents across three execution modes (on-demand, scheduled, continuous):
+
+| Agent | Type | What it does |
+|-------|------|-------------|
+| `morning_digest` | Scheduled | Daily briefing from email, calendar, health, news — with TTS audio |
+| `deep_research` | On-demand | Multi-hop research with citations across web and local docs |
+| `monitor_operative` | Continuous | Long-horizon monitoring with memory, compression, and retrieval |
+| `orchestrator` | On-demand | Multi-turn reasoning with automatic tool selection |
+| `native_react` | On-demand | ReAct (Thought-Action-Observation) loop agent |
+| `operative` | Continuous | Persistent autonomous agent with state management |
+| `native_openhands` | On-demand | CodeAct — generates and executes Python code |
+| `simple` | On-demand | Single-turn chat, no tools |
+
+See the [User Guide](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docsuser-guide/morning-digest/) and [Tutorials](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docstutorials/) for detailed setup instructions.
+
+Full documentation — including Docker deployment, cloud engines, development setup, and tutorials — at **[open-jarvis.github.io/NEXUS](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docs)**.
+
+## Community
+
+- **GitHub:** [github.com/open-jarvis/NEXUS](https://github.com/rhn-007/NEXUS-3.0)
+- **Discord:** [discord.gg/YZZRxCAhmm](https://discord.gg/YZZRxCAhmm)
+- **X / Twitter:** [@NEXUSAI](https://x.com/NEXUSAI)
+- **Docs:** [open-jarvis.github.io/NEXUS](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docs)
+
+## Contributing
+
+We welcome contributions! See the [Contributing Guide](CONTRIBUTING.md) for incentives, contribution types, and the PR process.
+
+Quick start for contributors:
+
+```bash
+git clone https://github.com/rhn-007/NEXUS-3.0.git
+cd NEXUS
+uv sync --extra dev
+uv run pre-commit install
+uv run pytest tests/ -v
+```
+
+Browse the [Roadmap](https://github.com/rhn-007/NEXUS-3.0/tree/andrew/hybrid-paradigms/docsdevelopment/roadmap/) for areas where help is needed. Comment **"take"** on any issue to get auto-assigned.
+
+## About
+
+NEXUS is part of [Intelligence Per Watt](https://www.intelligence-per-watt.ai/), a research initiative studying the intelligence efficiency of AI systems. The project is developed at [Hazy Research](https://hazyresearch.stanford.edu/) and the [Scaling Intelligence Lab](https://scalingintelligence.stanford.edu/) at [Stanford SAIL](https://ai.stanford.edu/).
+
+## Sponsors
+
+<p>
+  <a href="https://www.laude.org/">Laude Institute</a> &bull;
+  <a href="https://datascience.stanford.edu/marlowe">Stanford Marlowe</a> &bull;
+  <a href="https://cloud.google.com/">Google Cloud Platform</a> &bull;
+  <a href="https://lambda.ai/">Lambda Labs</a> &bull;
+  <a href="https://ollama.com/">Ollama</a> &bull;
+  <a href="https://research.ibm.com/">IBM Research</a> &bull;
+  <a href="https://hai.stanford.edu/">Stanford HAI</a>
+</p>
+
+## Citation
+```bibtex
+@misc{saadfalcon2026openjarvispersonalaipersonal,
+      title={OpenJarvis: Personal AI, On Personal Devices}, 
+      author={Jon Saad-Falcon and Avanika Narayan and Robby Manihani and Tanvir Bhathal and Herumb Shandilya and Hakki Orhun Akengin and Gabriel Bo and Andrew Park and Matthew Hart and Caia Costello and Chuan Li and Christopher Ré and Azalia Mirhoseini},
+      year={2026},
+      eprint={2605.17172},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2605.17172}, 
+}
+```
 
 ## License
 
-This project retains the Apache 2.0 license. See [LICENSE](LICENSE).
+[Apache 2.0](LICENSE)
